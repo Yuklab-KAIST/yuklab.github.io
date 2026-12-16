@@ -60,7 +60,7 @@ function content(p,t){
  }
  if(p==='Facility')return `<div class="facilities">${data.facilities.map(facility).join('')}</div>`
  if(p==='Community'&&t==='News')return data.news.map(newsItem).join('')
- if(p==='Community')return `<div class="albums">${data.photos.map(r=>`<section><div class="album-photo">${picture(r.photo,r.title)}</div><h2>${link(r.url,r.title)}</h2></section>`).join('')}</div>`
+ if(p==="Community")return photoBoard(location.hash.split("/")[2])
  if(p==='Link')return data.links.map(r=>`<p>${link(r.url,r.title)}</p>`).join('')
  if(p==='Lecture')return data.lectures.filter(r=>r.category===t).map(r=>`<p>${link(r.url,r.title)}</p>`).join('')
  if(p==='Contact'){
@@ -79,6 +79,7 @@ function render(){
  const story=p==='Community'&&rest[0]==='News'&&rest.length===2
   ?data.news.findIndex(item=>encodeURIComponent(item.id)===rest[1]):-1
  if(story>=0)rest.pop()
+ if(p==="Community"&&rest[0]==="Photo")rest.length=1
  const tabs=Object.keys(pages[p]||{}),t=tabs.find(k=>encodeURI(k)===rest.join('/'))||tabs[0]
  document.title=p+' · YUK Lab | KAIST'
  nav.innerHTML=Object.keys(pages).map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${k}</a>`).join('')
@@ -220,4 +221,42 @@ function newsItem({date,title,body='',links='',notice}){
  const sources=resources.map((u,i)=>link(u,'Link '+(i+1)))
  return `<details class="news-item"><summary class="row"><time>${date}</time><span>${notice==='yes'?'<small>Notice</small> ':''}${title}</span></summary>
  <div class="news-body">${body?`<p>${body}</p>`:''}${sources.join(' ')}</div></details>`
+}
+
+// One CSV row is one event. Keep the original document number in the address.
+function photoPosts(rows){
+ return rows.map((row,index)=>{
+  const images=row.photo.split('|').map(s=>s.trim()).filter(s=>/^images\/community\/[\w.-]+$/i.test(s)||/^https?:\/\//i.test(s))
+  const id=encodeURIComponent(row.id||images[0]?.match(/\/(\d+)-\d+\./)?.[1]||images[0]||row.title||String(index))
+  return {...row,id,images,href:'#Community/Photo/'+id}
+ })
+}
+function photoBoard(id){
+ const posts=photoPosts(data.photos)
+ const index=posts.findIndex(p=>p.id===id)
+ const back='<a href="#Community/Photo">← All albums</a>'
+ if(id&&index<0)return back+'<p>Album not found.</p>'
+ if(index<0)return '<div class="albums">'+posts.map(p=>`
+  <section><a style="display:block;color:inherit" href="${p.href}">
+   <div class="album-photo">${picture(p.images[0],'')}</div>
+   <h2>${p.title}</h2><small>${p.images.length} photo${p.images.length===1?'':'s'}</small>
+  </a></section>`).join('')+'</div>'
+ const post=posts[index]
+ const photos=post.images.map((src,i)=>`
+  <figure style="margin:30px 0">
+   <a style="display:block;cursor:zoom-in" href="${src}" target="_blank" rel="noopener">
+    <img style="display:block;max-width:100%;height:auto;margin:auto" ${i?'loading="lazy"':''} src="${src}" alt="${post.title} — photo ${i+1}">
+   </a>
+   <figcaption style="margin-top:8px;text-align:center"><small>${i+1} / ${post.images.length}</small></figcaption>
+  </figure>`).join('')
+ return `<section style="max-width:1000px;margin:auto">
+  ${back}<h2 style="margin:24px 0 10px">${post.title}</h2>
+  <small>${post.date?post.date+' · ':''}${post.images.length} photo${post.images.length===1?'':'s'}</small>
+  ${post.body?`<p style="white-space:pre-line">${post.body}</p>`:''}
+  ${photos}${post.url?link(post.url,'Related link'):''}
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+   ${index>0?`<a href="${posts[index-1].href}">← Newer album</a>`:''}
+   <a href="#Community/Photo">All albums</a>
+   ${index+1<posts.length?`<a href="${posts[index+1].href}">Older album →</a>`:''}
+  </div></section>`
 }
