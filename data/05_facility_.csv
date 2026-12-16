@@ -1,0 +1,43 @@
+﻿"name","description","photo"
+"Cryo Holder (Gatan)","","images/facilities/2539.jpg"
+"Heating Holder (Protochips)","","images/facilities/2537.jpg"
+"Liquid Holder (Protochips)","","images/facilities/2535.jpg"
+"Nanofactory Holder","","images/facilities/2533.jpg"
+"Double tilt Holder (JEOL)","","images/facilities/2531.jpg"
+"Single tilt Holder (JEOL)","","images/facilities/2527.jpg"
+"Centrifuger","","images/facilities/503.jpg"
+"RTA (Rapid Thermal Annealing)","Rapid Thermal Annealing","images/facilities/501.jpg"
+"Vacuum Oven","vacuum oven (+heating)","images/facilities/499.jpg"
+"Glove box","","images/facilities/458.jpg"
+"Chemical vapor deposition (CVD)","Chemical Vapor Deposition(CVD)","images/facilities/455.jpg"
+"Transmission electron microscope (TEM)","High-Resolution Transmission Electron Microscope (Jeol JEM 3010)
+Configuration · Version
+UHR
+Resolution
+Point image · 0.17nm
+Lattice image · 0.14nm
+Accelerating voltage · 100, 150, 200, 250, 300KV
+Spot size
+TEM mode · 200 ~ 20nm (5)
+EDS/NBD/CBD mode · 25 ~ 1.0nm (5)
+CBDE
+Convergent angle · 15 ~ 20mrd more
+Acceptance anlge · Max. 20 °
+Magnification (Steps)
+Low MAG mode · 50 ~ 10,000X (20)
+MAG mode · 4,000 ~ 1,500,000(27)
+SA MAG ode · 10,000 ~ 1,000,000(21)
+Camera length (Steps)
+SA DIFF mode · 120 ~ 3,000nm(15)
+Specimen chamber
+Specimen tilt angle · +/-20 °","images/facilities/452.png"
+"Electrochemical cell tester","Parstat multichannel chassis","images/facilities/300.png"
+"Precision Ion Milling System Ⅱ","Ion polishing by two miniature Penning ion guns (PIGs) aimed at glancing angles of incidence to the specimen
+Minimization of radiation damage and beam heating
+Producing specimens having exceptionally, large, clean electron transparent areas
+Specimen preparation times for dimpled specimens: from 0.5 to 2 hours depending on the initial specimen thickness
+Single side specimen post in order to minimize specimen contamination by secondary sputtering and provides an excellent heat sink which stops specimens from becoming overheated by the ion beam
+Autotermintion prior to perforation
+Pneumatic Sputter Shield","images/facilities/298.jpg"
+"Electrospinning","Electrospinning System","images/facilities/296.jpg"
+"Plasma cleaner","High Density Plasma Etching System","images/facilities/289.jpg"
